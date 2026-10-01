@@ -19,10 +19,10 @@ actuator, web, jpa(database), these dependencies are included in build.gradle.kt
 Q5. How to create a Spring Boot app using Spring Initializer? 
 Havent tried
 Q6. **Purpose of @SpringBootApplication annotation **
-@SpringBootApplication marks the class that starts your Spring Boot app. It combines three annotations:
-- @SpringBootConfiguration — marks it as a source of Spring configuration (a specialized @Configuration).
-- @EnableAutoConfiguration — asks Spring Boot to configure common features based on the dependencies and settings it finds.
-- @ComponentScan — searches this class’s package and its subpackages for Spring components such as @Service, @RestController, and @Repository.
+**@SpringBootApplication** marks the class that starts your Spring Boot app. It combines three annotations:
+- **@SpringBootConfiguration** — marks it as a source of Spring configuration (a specialized @Configuration).
+-** @EnableAutoConfiguration **— asks Spring Boot to configure common features based on the dependencies and settings it finds.
+-** @ComponentScan **— searches this class’s package and its subpackages for Spring components such as @Service, @RestController, and @Repository.
 In your project, it’s on Main, so Spring scans spring.course and finds classes such as UserController and TimeServiceImpl. The call to SpringApplication.run(...) then starts the application context and, with the web starter present, the web server.
 
 Makes it runnable on server basically
@@ -38,19 +38,20 @@ api.endpoint=https://gateway.timeapi.world/timezone/
 api.continent=Europe
 
 
-Q8. How to run a Spring Boot app on a custom port?  
+Q8. **How to run a Spring Boot app on a custom port?**   
+
 in application.properties change the server : port : 4000 (example)
 
 Q9. What is Spring Boot DevTools?  
 TODO
 
-Q10.** What are embedded servers, and which ones are used?**  
+Q10. ** What are embedded servers, and which ones are used?**  
 
 TOMCAT(default), jetty, undertow
 
 👨‍💻 Intermediate Level Spring Boot Interview Questions:
 
-Q11.** What is Spring Boot Actuator? ** 
+Q11. ** What is Spring Boot Actuator? ** 
 
 Spring Boot Actuator gives your app management and monitoring endpoints. Think of them as built-in URLs that report how the service is doing.
 With the setup above:
@@ -78,7 +79,7 @@ Q14. **How to define and store properties in Spring Boot? **
 So you can change the API endpoint or continent in the YAML file without changing the service code. Spring Boot also supports environment variables and other external configuration sources, which are useful for values that vary between environments. [Spring Boot externalized configuration](https://docs.spring.io/spring-boot/4.2/reference/features/external-config.html)
 One practical distinction: database credentials are also in your YAML, but credentials are usually supplied through environment variables instead of being committed to source control.
  
-Q15.** Purpose of the @RestController annotation** 
+Q15. ** Purpose of the @RestController annotation** 
 
  For REST APIs, you’ll often see @RestController. It combines @Controller with @ResponseBody, so the return value is written directly to the HTTP response, usually as JSON.
 
@@ -146,7 +147,8 @@ Q21. **Purpose of the @Configuration annotation**
 best example is like storing url endpoints, server ports etc.
 @ConfigurationProperties(prefix= api)
 
-Q22. How does Spring Boot support externalized configuration?  
+Q22. ** How does Spring Boot support externalized configuration? ** 
+
 Spring Boot externalizes configuration by letting the same setting come from different sources, so you can change it without editing Java code.
 Your TimeApiConfig binds the winning value to its continent field. To avoid storing the database password in YAML, you could reference an environment variable like this:
 spring:
