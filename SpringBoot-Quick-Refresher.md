@@ -13,11 +13,14 @@ Basic Level Spring Boot Interview Questions and Answers:
 Q1. What is Spring Boot?  
 Q.2 Spring Boot vs. Traditional Spring Framework  
 Q.3. Key features of Spring Boot  
-Q4. **What are Spring Boot starters?**  
+
+Q4. **What are Spring Boot starters?** 
+ 
 actuator, web, jpa(database), these dependencies are included in build.gradle.kts and clicking sync downloads them.
 
 Q5. How to create a Spring Boot app using Spring Initializer? 
 Havent tried
+
 Q6. **Purpose of @SpringBootApplication annotation **
 **@SpringBootApplication** marks the class that starts your Spring Boot app. It combines three annotations:
 - **@SpringBootConfiguration** — marks it as a source of Spring configuration (a specialized @Configuration).
@@ -65,7 +68,8 @@ Q12. How does Spring Boot auto-configuration work?
 Q13. Significance of spring-boot-starter-parent  
 
 spring-boot-starter-parent is a Maven parent project. It gives Maven projects sensible defaults for Spring Boot, including dependency version management, plugin configuration, and build settings. That way, you can often omit versions from Spring Boot dependencies.
-My project uses gradle so not applicable here?
+
+
 Q14. **How to define and store properties in Spring Boot? **
 
 1. Store values in src/main/resources/application.yaml:
@@ -159,7 +163,7 @@ Q23. **Ways to package a Spring Boot app **
 JAR,WAR,docker,native
 Q24. How to secure a Spring Boot app?  
 TODO
-Q25.** Role of @EnableAutoConfiguration annotation  **
+Q25. ** Role of @EnableAutoConfiguration annotation  **
 
 **@EnableAutoConfiguration** tells Spring Boot to configure beans based on what it finds in the classpath and your settings. For example, with the web starter present, it configures a web server; with Spring Data JPA and a database driver present, it can configure database access.
 Your app doesn’t need to add it separately because @SpringBootApplication already includes it, along with component scanning and @Configuration:
