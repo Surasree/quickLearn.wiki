@@ -22,15 +22,17 @@ Q5. How to create a Spring Boot app using Spring Initializer?
 Havent tried
 
 Q6. **Purpose of @SpringBootApplication annotation **
+
 **@SpringBootApplication** marks the class that starts your Spring Boot app. It combines three annotations:
+
 - **@SpringBootConfiguration** — marks it as a source of Spring configuration (a specialized @Configuration).
--** @EnableAutoConfiguration **— asks Spring Boot to configure common features based on the dependencies and settings it finds.
--** @ComponentScan **— searches this class’s package and its subpackages for Spring components such as @Service, @RestController, and @Repository.
+- ** @EnableAutoConfiguration ** — asks Spring Boot to configure common features based on the dependencies and settings it finds.
+- ** @ComponentScan ** — searches this class’s package and its subpackages for Spring components such as @Service, @RestController, and @Repository.
 In your project, it’s on Main, so Spring scans spring.course and finds classes such as UserController and TimeServiceImpl. The call to SpringApplication.run(...) then starts the application context and, with the web starter present, the web server.
 
 Makes it runnable on server basically
 
-Q7. **Role of application.properties file. IS it same as application.yaml? **
+Q7. **Role of application.properties file. IS it same as application.yaml?**
 
 Yes. application.properties and application.yaml serve the same purpose: both provide Spring Boot configuration, and Spring Boot can load either from the application’s classpath, typically src/main/resources.
 For example, these settings are equivalent:
